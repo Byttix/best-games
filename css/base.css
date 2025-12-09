@@ -6,25 +6,33 @@
 }
 
 body {
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Helvetica', Arial, sans-serif;
     line-height: 1.6;
     color: var(--text-dark);
     background-color: var(--bg-dark);
+    min-height: 100vh;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
+    font-family: 'GeorgiaPro', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
 img {
     max-width: 100%;
     height: auto;
+    display: block;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+    transition: opacity 0.2s ease;
+}
+
+a:hover {
+    opacity: 0.85;
 }
 
 ul {
@@ -33,13 +41,18 @@ ul {
 
 button {
     cursor: pointer;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Helvetica', Arial, sans-serif;
+    border: none;
+    background: none;
+    padding: 0;
 }
 
+/* Общая структура */
 .wrapper {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: var(--bg-dark);
 }
 
 .main {
@@ -51,4 +64,16 @@ button {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 15px;
+}
+
+/* Утилиты */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    border: 0;
+    padding: 0;
+    clip: rect(0 0 0 0);
+    overflow: hidden;
 }

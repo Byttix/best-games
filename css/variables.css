@@ -1,26 +1,48 @@
+@font-face {
+  font-family: 'GeorgiaPro';
+  src: url('../fonts/GeorgiaPro-SemiBold.woff2') format('woff2'),
+       url('../fonts/GeorgiaPro-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Helvetica';
+  src: url('../fonts/helvetica_regular.woff2') format('woff2'),
+       url('../fonts/helvetica_regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: 'Helvetica', Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'GeorgiaPro', Georgia, serif;
+  font-weight: 600;
+}
 :root {
-    /* Основные цвета */
     --primary-900: #1B0773;
     --primary-800: #3216B0;
     --primary-700: #3D2D84;
     --primary-400: #644AD8;
     --primary-300: #8370D8;
     
-    /* Вторичные цвета A (красные) */
     --secondary-a-800: #A0000F;
     --secondary-a-600: #B92E3B;
     --secondary-a-400: #F60018;
     --secondary-a-300: #FB3F51;
     --secondary-a-200: #FB717E;
     
-    /* Вторичные цвета B (зеленые) */
     --secondary-b-800: #188A00;
     --secondary-b-600: #25D500;
     --secondary-b-400: #3DA028;
     --secondary-b-300: #59EA3A;
     --secondary-b-200: #80EA69;
     
-    /* Цвета темной темы (по умолчанию) */
     --bg-dark: #0F073D;
     --bg-medium: #1B0773;
     --bg-light: #251499;
@@ -29,13 +51,11 @@
     --card-bg: #251499;
     --border-color: #3D2D84;
     
-    /* Тени */
     --shadow-small: 0 2px 6px rgba(0, 0, 0, 0.2);
     --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.3);
     --shadow-large: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
-/* Светлая тема */
 .theme-light {
     --bg-dark: #FFFFFF;
     --bg-medium: #F0F0FF;

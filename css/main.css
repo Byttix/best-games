@@ -2,3 +2,196 @@
 @import url('base.css');
 @import url('components.css');
 @import url('layout.css');
+
+.header {
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-medium);
+  box-shadow: var(--shadow-small);
+}
+
+.header__inner {
+  margin: -2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+}
+
+.header__logo img {
+  height: 120px;
+}
+
+.header__nav {
+  display: none;
+}
+
+.header__burger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.header__burger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--text-light);
+  border-radius: 2px;
+}
+
+/* Шапка сайта */
+.header {
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-medium);
+  box-shadow: var(--shadow-small);
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+}
+
+.header__logo img {
+  height: 40px;
+}
+
+/* Навигация */
+.nav {
+  display: none;
+}
+
+.nav__list {
+  display: flex;
+  gap: 25px;
+}
+
+.nav__link {
+  font-family: 'GeorgiaPro', Georgia, serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-light);
+  position: relative;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+
+.nav__link:hover,
+.nav__link:focus {
+  color: var(--secondary-b-300);
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--secondary-b-300);
+  transition: width 0.3s ease;
+}
+
+.nav__link:hover::after,
+.nav__link:focus::after {
+  width: 100%;
+}
+
+/* Переключатель темы */
+.theme-switcher {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.theme-switcher:hover,
+.theme-switcher:focus {
+  background-color: var(--primary-400);
+}
+
+.theme-switcher__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E6E6FF' d='M12 3v1.5A8.5 8.5 0 0 0 8.5 8H7a9 9 0 0 1 18 0h-1.5a8.5 8.5 0 0 0-3.5 3.5H21a3 3 0 0 1-3 3h-1.5a8.5 8.5 0 0 0 3.5 3.5h1.5a9 9 0 0 1-18 0h1.5a8.5 8.5 0 0 0 3.5-3.5H3a3 3 0 0 1 3-3H7.5A8.5 8.5 0 0 0 11 3.5V3a1 1 0 0 1 2 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.theme-light .theme-switcher__icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231B0773' d='M15.36 8.1a4.81 4.81 0 0 0-6.72 0 4.85 4.85 0 0 0 0 6.75 4.81 4.81 0 0 0 6.72 0 4.85 4.85 0 0 0 0-6.75zm-3.36 9a4.74 4.74 0 0 0 7.5 0 6 6 0 0 1-7.5 0zm4.24-12a6 6 0 0 1 0 7.5 4.74 4.74 0 0 0 0-7.5zM20 6a1 1 0 0 0-1-1h-.5a4.85 4.85 0 0 0-3.45-1.42A4.81 4.81 0 0 0 12 1.5a4.85 4.85 0 0 0-3 1A6 6 0 0 1 5.5 8c0 1.65.86 3.14 2.25 4a1 1 0 0 0 1.35-.15A6 6 0 0 1 12 15.5a6 6 0 0 1 4.25-1.65 1 1 0 0 0 1.35.15c1.39-.86 2.25-2.35 2.25-4a6 6 0 0 1-3.5-5.5 4.85 4.85 0 0 0-1.42-3.45H15a1 1 0 0 0-1 1v2a1 1 0 0 0 2 0V7h1.5a3.5 3.5 0 0 1 3.5 3.5v1a1 1 0 0 0 2 0v-1A5.5 5.5 0 0 0 20 6z'/%3E%3C/svg%3E");
+}
+
+/* Бургер-меню */
+.burger-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.burger-menu__line {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--text-light);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Адаптивность */
+@media (min-width: 768px) {
+  .nav {
+    display: block;
+  }
+  
+  .burger-menu {
+    display: none;
+  }
+  
+  .header__inner {
+    gap: 40px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .header__inner {
+    gap: 60px;
+  }
+  
+  .nav__list {
+    gap: 40px;
+  }
+  
+  .theme-switcher {
+    margin-left: 20px;
+  }
+}
