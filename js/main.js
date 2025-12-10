@@ -34,3 +34,29 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 });
+
+// Слайдер
+document.addEventListener('DOMContentLoaded', function() {
+  const sliderTrack = document.querySelector('.slider__track');
+  const slides = document.querySelectorAll('.slider__slide');
+  const indicators = document.querySelectorAll('.slider__indicator');
+  let currentSlide = 0;
+  
+  function goToSlide(index) {
+    sliderTrack.style.transform = `translateX(-${index * 100}%)`;
+    indicators.forEach((indicator, i) => {
+      indicator.classList.toggle('active', i === index);
+    });
+    currentSlide = index;
+  }
+  
+  // Автоматическое переключение слайдов
+  setInterval(() => {
+    goToSlide((currentSlide + 1) % slides.length);
+  }, 5000);
+  
+  // Переключение по индикаторам
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => goToSlide(index));
+  });
+});
