@@ -1,62 +1,157 @@
-console.log('BestGames сайт загружен!');
-
 document.addEventListener('DOMContentLoaded', function() {
-  // Переключатель темы
-  const themeSwitcher = document.querySelector('.theme-switcher');
-  const html = document.documentElement;
-  
-  // Проверяем сохраненную тему
-  if (localStorage.getItem('theme') === 'light') {
-    html.classList.add('theme-light');
-  }
-  
-  themeSwitcher.addEventListener('click', () => {
-    html.classList.toggle('theme-light');
-    localStorage.setItem('theme', html.classList.contains('theme-light') ? 'light' : 'dark');
-  });
-  
-  // Бургер-меню
+  // ========== БУРГЕР-МЕНЮ ==========
   const burgerMenu = document.querySelector('.burger-menu');
   const nav = document.querySelector('.nav');
   
-  burgerMenu.addEventListener('click', () => {
-    nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
-    burgerMenu.setAttribute('aria-expanded', nav.style.display === 'block');
-  });
+  if (burgerMenu && nav) {
+    burgerMenu.addEventListener('click', function() {
+      const isExpanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !isExpanded);
+      
+      if (!isExpanded) {
+        nav.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      } else {
+        nav.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+    
+    const navLinks = document.querySelectorAll('.nav__link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        burgerMenu.setAttribute('aria-expanded', 'false');
+        nav.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+    });
+    
+    window.addEventListener('resize', function() {
+      if (window.innerWidth >= 768) {
+        burgerMenu.setAttribute('aria-expanded', 'false');
+        nav.style.display = '';
+        document.body.style.overflow = '';
+      } else {
+        nav.style.display = 'none';
+      }
+    });
+  }
   
-  // Закрытие меню при клике вне него
-  document.addEventListener('click', (e) => {
-    if (nav.style.display === 'block' && 
-        !nav.contains(e.target) && 
-        !burgerMenu.contains(e.target)) {
-      nav.style.display = 'none';
-      burgerMenu.setAttribute('aria-expanded', 'false');
-    }
-  });
-});
-
-// Слайдер
-document.addEventListener('DOMContentLoaded', function() {
+  // ========== СЛАЙДЕР ==========
   const sliderTrack = document.querySelector('.slider__track');
   const slides = document.querySelectorAll('.slider__slide');
   const indicators = document.querySelectorAll('.slider__indicator');
-  let currentSlide = 0;
   
-  function goToSlide(index) {
-    sliderTrack.style.transform = `translateX(-${index * 100}%)`;
-    indicators.forEach((indicator, i) => {
-      indicator.classList.toggle('active', i === index);
-    });
-    currentSlide = index;
+  if (!sliderTrack || slides.length === 0) return;
+  
+  let currentSlide = 0;
+  let slideInterval;
+  
+  // Создаем кнопки навигации
+  function createNavigationButtons() {
+    const sliderContainer = document.querySelector('.slider__container');
+    
+    const prevBtn = document.createElement('button');
+    const nextBtn = document.createElement('button');
+    
+    prevBtn.className = 'slider__nav-btn slider__nav-btn--prev';
+    prevBtn.innerHTML = '‹';
+    prevBtn.setAttribute('aria-label', 'Предыдущий слайд');
+    
+    nextBtn.className = 'slider__nav-btn slider__nav-btn--next';
+    nextBtn.innerHTML = '›';
+    nextBtn.setAttribute('aria-label', 'Следующий слайд');
+    
+    sliderContainer.appendChild(prevBtn);
+    sliderContainer.appendChild(nextBtn);
+    
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
   }
   
-  // Автоматическое переключение слайдов
-  setInterval(() => {
-    goToSlide((currentSlide + 1) % slides.length);
-  }, 5000);
+  // Переход к слайду
+  function goToSlide(index) {
+    if (index >= slides.length) {
+      currentSlide = 0;
+    } else if (index < 0) {
+      currentSlide = slides.length - 1;
+    } else {
+      currentSlide = index;
+    }
+    
+    // Сдвигаем трек слайдера
+    sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    // Обновляем индикаторы
+    updateIndicators();
+    
+    // Сбрасываем таймер
+    resetInterval();
+  }
   
-  // Переключение по индикаторам
-  indicators.forEach((indicator, index) => {
-    indicator.addEventListener('click', () => goToSlide(index));
-  });
+  // Обновление индикаторов
+  function updateIndicators() {
+    indicators.forEach((indicator, i) => {
+      indicator.classList.toggle('active', i === currentSlide);
+    });
+  }
+  
+  // Сброс интервала
+  function resetInterval() {
+    clearInterval(slideInterval);
+    slideInterval = setInterval(() => {
+      goToSlide(currentSlide + 1);
+    }, 5000);
+  }
+  
+  // Инициализация слайдера
+  function initSlider() {
+    if (slides.length > 1) {
+      createNavigationButtons();
+      
+      // Обработчики для индикаторов
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => goToSlide(index));
+      });
+      
+      // Автоматическое переключение
+      slideInterval = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 5000);
+      
+      // Пауза при наведении
+      const slider = document.querySelector('.slider');
+      slider.addEventListener('mouseenter', () => {
+        clearInterval(slideInterval);
+      });
+      
+      slider.addEventListener('mouseleave', () => {
+        resetInterval();
+      });
+      
+      // Обработчики свайпа для мобильных
+      let startX = 0;
+      let endX = 0;
+      
+      sliderTrack.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      });
+      
+      sliderTrack.addEventListener('touchend', (e) => {
+        endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) {
+            goToSlide(currentSlide + 1);
+          } else {
+            goToSlide(currentSlide - 1);
+          }
+        }
+      });
+    }
+  }
+  
+  // Запуск слайдера
+  initSlider();
 });

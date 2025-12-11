@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BestGames - маркетплейс игр</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/logo.ico"> 
+</head>
+<body class="theme-light">
+    <div class="wrapper">
+        <header class="header">
+            <div class="container">
+                <div class="header__inner">
+                <a href="index-light.html" class="header__logo">
+                    <img src="img/logo.svg" alt="BestGames - маркетплейс игр">
+                </a>
+                <nav class="nav">
+                    <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#search" class="nav__link">Поиск</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="profile.html" class="nav__link">Личный кабинет</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="catalog.html" class="nav__link">Каталог игр</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="login.html" class="nav__link nav__link--login">Войти</a>
+                    </li>
+                    </ul>
+                </nav>
+                <a href="index.html" class="theme-switcher" aria-label="Переключить на тёмную тему">
+                    <span class="theme-switcher__icon"></span>
+                </a>
+                <button class="burger-menu" aria-label="Открыть меню">
+                    <span class="burger-menu__line"></span>
+                    <span class="burger-menu__line"></span>
+                    <span class="burger-menu__line"></span>
+                </button>
+                </div>
+            </div>
+        </header>
+        <main class="main">
+            <section class="slider">
+                <div class="slider__container">
+                    <div class="slider__track">
+                        <div class="slider__slide">
+                            <img src="img/escape-from-tarkov.webp" alt="Escape From Tarkov" class="slider__image">
+                            <div class="slider__slide-content">
+                                <h2 class="slider__slide-title">Escape From Tarkov</h2>
+                                <p class="slider__slide-price">1800 ₽</p>
+                                <a href="catalog.html" class="slider__slide-button">Подробнее</a>
+                            </div>
+                        </div>
+                        <div class="slider__slide">
+                            <img src="img/atomic-heart.webp" alt="Atomic Heart" class="slider__image">
+                            <div class="slider__slide-content">
+                                <h2 class="slider__slide-title">Atomic Heart</h2>
+                                <p class="slider__slide-price">2499 ₽</p>
+                                <a href="catalog.html" class="slider__slide-button">Подробнее</a>
+                            </div>
+                        </div>
+                        <div class="slider__slide">
+                            <img src="img/cyberpunk2077.webp" alt="Cyberpunk 2077" class="slider__image">
+                            <div class="slider__slide-content">
+                                <h2 class="slider__slide-title">Cyberpunk 2077</h2>
+                                <p class="slider__slide-price">2999 ₽</p>
+                                <a href="catalog.html" class="slider__slide-button">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider__indicators">
+                    <button class="slider__indicator active" aria-label="Слайд 1"></button>
+                    <button class="slider__indicator" aria-label="Слайд 2"></button>
+                    <button class="slider__indicator" aria-label="Слайд 3"></button>
+                </div>
+            </section>
+
+            <section class="quick-search">
+                <div class="container">
+                <h2 id="search">Быстрый поиск по жанрам</h2>
+                <form class="search-form">
+                    <div class="search-form__group">
+                        <input type="text" class="search-form__input" 
+                               placeholder="Например: Экшен или Стратегия">
+                        <div class="search-suggestions">
+                            <ul class="suggestions-list">
+                                <li class="suggestion-item">
+                                    <span class="suggestion-genre">Экшен</span>
+                                </li>
+                                <li class="suggestion-item">
+                                    <span class="suggestion-genre">RPG</span>
+                                </li>
+                                <li class="suggestion-item">
+                                    <span class="suggestion-genre">Стратегия</span>
+                                </li>
+                                <li class="suggestion-item">
+                                    <span class="suggestion-genre">Симулятор</span>
+                                </li>
+                                <li class="suggestion-item">
+                                    <span class="suggestion-genre">Шутер</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button type="submit" class="search-form__button">Найти</button>
+                </form>
+                </div>
+            </section>
+
+            <section class="section advantages">
+                <div class="container">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="section-grid">
+                <article class="card">
+                    <img src="img/price.svg" alt="Привлекательные цены" class="card__image">
+                    <div class="card__content">
+                    <h3 class="card__title">Привлекательные цены</h3>
+                    <p class="card__text">Специальные предложения и скидки для постоянных клиентов. Наши цены всегда остаются конкурентоспособными на рынке.</p>
+                    </div>
+                </article>
+                
+                <article class="card">
+                    <img src="img/discount.svg" alt="Ежемесячные акции" class="card__image">
+                    <div class="card__content">
+                    <h3 class="card__title">Ежемесячные акции</h3>
+                    <p class="card__text">Каждый месяц мы запускаем новые акции и промо-кампании, позволяющие нашим клиентам получать игры со скидками до 70%.</p>
+                    </div>
+                </article>
+                
+                <article class="card">
+                    <img src="img/service.svg" alt="Круглосуточная поддержка" class="card__image">
+                    <div class="card__content">
+                    <h3 class="card__title">Круглосуточная поддержка</h3>
+                    <p class="card__text">Наша служба поддержки работает 24/7, чтобы решить любые ваши проблемы в кратчайшие сроки. Мы ценим ваше время и комфорт.</p>
+                    </div>
+                </article>
+                
+                <article class="card">
+                    <img src="img/purchase.svg" alt="Быстрая покупка" class="card__image">
+                    <div class="card__content">
+                    <h3 class="card__title">Быстрая покупка</h3>
+                    <p class="card__text">Процесс покупки занимает всего несколько кликов. Все игры активируются мгновенно после оплаты без дополнительных подтверждений.</p>
+                    </div>
+                </article>
+                </div>
+                </div>
+            </section>
+
+            <section class="section popular-games">
+            <div class="container">
+                <h2 class="section-title">Популярные игры</h2>
+                <div class="section-grid">
+                <article class="card game-card">
+                    <img src="img/sliksong-hollow.webp" alt="Hollow Knight: Silksong" class="card__image">
+                    <div class="card__content">
+                    <h3 class="card__title game-card__title">Hollow Knight: Silksong</h3>
+                    <p class="game-card__genre">Платформер</p>
+                    <p class="game-card__developer">Team Cherry</p>
+                    <div class="game-card__rating">★★★★★</div>
+                    <p class="game-card__price">1200 ₽</p>
+                    <a href="catalog.html" class="card__button">Подробнее</a>
+                    </div>
+                </article>
+                <article class="card game-card">
+                    <img src="img/escape-from-tarkov.webp" alt="Escape From Tarkov" class="card__image">
+                    <div class="card__content">
+                    <h3 class="card__title game-card__title">Escape From Tarkov</h3>
+                    <p class="game-card__genre">Экшен, RPG, Шутер</p>
+                    <p class="game-card__developer">Battle State Games</p>
+                    <div class="game-card__rating">★★★★</div>
+                    <p class="game-card__price">1800 ₽</p>
+                    <a href="catalog.html" class="card__button">Подробнее</a>
+                    </div>
+                </article>
+                <article class="card game-card">
+                    <img src="img/arc.webp" alt="ARC Raiders" class="card__image">
+                    <div class="card__content">
+                    <h3 class="card__title game-card__title">ARC Raiders</h3>
+                    <p class="game-card__genre">Экшен, RPG, Шутер</p>
+                    <p class="game-card__developer">Embark Studios</p>
+                    <div class="game-card__rating">★★★★★</div>
+                    <p class="game-card__price">3499 ₽</p>
+                    <a href="catalog.html" class="card__button">Подробнее</a>
+                    </div>
+                </article>
+                <article class="card game-card">
+                    <img src="img/broken-arrow.webp" alt="Broken Arrow" class="card__image">
+                    <div class="card__content">
+                    <h3 class="card__title game-card__title">Broken Arrow</h3>
+                    <p class="game-card__genre">Стратегия, RTS</p>
+                    <p class="game-card__developer">Steel Balalaika</p>
+                    <div class="game-card__rating">★★★★</div>
+                    <p class="game-card__price">1999 ₽</p>
+                    <a href="catalog.html" class="card__button">Подробнее</a>
+                    </div>
+                </article>
+                <article class="card game-card">
+                    <img src="img/jurassic-world-3.webp" alt="Jurassic World Evolution 3" class="card__image">
+                    <div class="card__content">
+                    <h3 class="card__title game-card__title">Jurassic World Evolution 3</h3>
+                    <p class="game-card__genre">Стратегия, Симулятор, Песочница</p>
+                    <p class="game-card__developer">Frontier Developments</p>
+                    <div class="game-card__rating">★★★★★</div>
+                    <p class="game-card__price">3999 ₽</p>
+                    <a href="catalog.html" class="card__button">Подробнее</a>
+                    </div>
+                </article>
+                </div>
+            </div>
+            </section>
+        </main>
+        
+        <footer class="footer">
+        <div class="container">
+            <div class="footer__container">
+            <div class="footer__section footer__logo-section">
+                <div class="footer__logo">
+                <img src="img/logo.svg" alt="BestGames">
+                </div>
+                <div class="footer__contacts">
+                <p>📞 8-800-999-55-99</p>
+                <p>✉️ best@games.ru</p>
+                </div>
+            </div>
+            <div class="footer__section">
+                <h3 class="footer__title">Клиентам</h3>
+                <ul class="footer__list">
+                <li><a href="#" class="footer__link">О нас</a></li>
+                <li><a href="#" class="footer__link">Контакты</a></li>
+                <li><a href="#" class="footer__link">Поддержка</a></li>
+                </ul>
+            </div>
+            <div class="footer__section">
+                <h3 class="footer__title">Партнерам</h3>
+                <ul class="footer__list">
+                <li><a href="#" class="footer__link">Стать партнером</a></li>
+                <li><a href="#" class="footer__link">Реклама</a></li>
+                <li><a href="#" class="footer__link">Интеграция API</a></li>
+                </ul>
+            </div>
+            <div class="footer__section">
+                <h3 class="footer__title">Навигация</h3>
+                <ul class="footer__list">
+                <li><a href="index-light.html" class="footer__link">Главная</a></li>
+                <li><a href="register.html" class="footer__link">Регистрация</a></li>
+                <li><a href="login.html" class="footer__link">Авторизация</a></li>
+                <li><a href="profile.html" class="footer__link">Личный кабинет</a></li>
+                <li><a href="#search" class="footer__link">Поиск</a></li>
+                </ul>
+            </div>
+            </div>
+            <div class="copyright">
+                © 2025 BestGames. Все права защищены.
+            </div>
+        </div>
+        </footer>
+        </div>    
+    <script src="js/main.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+</html>
