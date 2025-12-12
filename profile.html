@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - BestGames</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/logo.ico">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="header">
+            <div class="container">
+                <div class="header__inner">
+                    <a href="index.html" class="header__logo">
+                        <img src="img/logo.svg" alt="BestGames - маркетплейс игр">
+                    </a>
+                    <nav class="nav">
+                        <ul class="nav__list">
+                            <li class="nav__item">
+                                <a href="index.html#search" class="nav__link">Поиск</a>
+                            </li>
+                            <li class="nav__item">
+                                <a href="profile.html" class="nav__link">Личный кабинет</a>
+                            </li>
+                            <li class="nav__item">
+                                <a href="catalog.html" class="nav__link">Каталог игр</a>
+                            </li>
+                            <li class="nav__item">
+                                <a href="login.html" class="nav__link nav__link--login">Войти</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <button class="burger-menu" aria-label="Открыть меню">
+                        <span class="burger-menu__line"></span>
+                        <span class="burger-menu__line"></span>
+                        <span class="burger-menu__line"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <main class="main">
+            <div class="container">
+                <h1 class="section-title">Личный кабинет</h1>
+                <section class="profile-info">
+                    <h2 class="profile-info__title">Личные данные</h2>
+                    <div class="profile-info__grid">
+                        <div class="profile-info__column">
+                            <div class="profile-info__item">
+                                <strong class="profile-info__label">Email:</strong>
+                                <span class="profile-info__value">ivan.ivanov@gmail.com</span>
+                            </div>
+                            <div class="profile-info__item">
+                                <strong class="profile-info__label">Фамилия:</strong>
+                                <span class="profile-info__value">Иванов</span>
+                            </div>
+                            <div class="profile-info__item">
+                                <strong class="profile-info__label">Имя:</strong>
+                                <span class="profile-info__value">Иван</span>
+                            </div>
+                        </div>
+                        <div class="profile-info__column">
+                            <div class="profile-info__item">
+                                <strong class="profile-info__label">Дата рождения:</strong>
+                                <span class="profile-info__value">15.03.1995</span>
+                            </div>
+                            <div class="profile-info__item">
+                                <strong class="profile-info__label">Номер телефона:</strong>
+                                <span class="profile-info__value">+7 (999) 123-45-67</span>
+                            </div>
+                            <div class="profile-info__item">
+                                <strong class="profile-info__label">Дата регистрации:</strong>
+                                <span class="profile-info__value">10.11.2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="purchase-history">
+                    <h2 class="purchase-history__title">История покупок</h2>
+                    <div class="purchase-history__container">
+                        <div class="purchase-history__table-wrapper">
+                            <table class="purchase-table">
+                                <thead class="purchase-table__head">
+                                    <tr>
+                                        <th class="purchase-table__header">Дата покупки</th>
+                                        <th class="purchase-table__header">Название</th>
+                                        <th class="purchase-table__header">Стоимость</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="purchase-table__body">
+                                    <tr class="purchase-table__row">
+                                        <td class="purchase-table__cell" data-label="Дата покупки">15.12.2025</td>
+                                        <td class="purchase-table__cell" data-label="Название">Escape From Tarkov</td>
+                                        <td class="purchase-table__cell" data-label="Стоимость">1800 ₽</td>
+                                    </tr>
+                                    <tr class="purchase-table__row">
+                                        <td class="purchase-table__cell" data-label="Дата покупки">10.12.2025</td>
+                                        <td class="purchase-table__cell" data-label="Название">Atomic Heart</td>
+                                        <td class="purchase-table__cell" data-label="Стоимость">2499 ₽</td>
+                                    </tr>
+                                    <tr class="purchase-table__row">
+                                        <td class="purchase-table__cell" data-label="Дата покупки">05.12.2025</td>
+                                        <td class="purchase-table__cell" data-label="Название">Cyberpunk 2077</td>
+                                        <td class="purchase-table__cell" data-label="Стоимость">2999 ₽</td>
+                                    </tr>
+                                    <tr class="purchase-table__row">
+                                        <td class="purchase-table__cell" data-label="Дата покупки">28.11.2025</td>
+                                        <td class="purchase-table__cell" data-label="Название">Hollow Knight: Silksong</td>
+                                        <td class="purchase-table__cell" data-label="Стоимость">1200 ₽</td>
+                                    </tr>
+                                    <tr class="purchase-table__row">
+                                        <td class="purchase-table__cell" data-label="Дата покупки">20.11.2025</td>
+                                        <td class="purchase-table__cell" data-label="Название">ARC Raiders</td>
+                                        <td class="purchase-table__cell" data-label="Стоимость">3499 ₽</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section class="profile-settings">
+                    <h2 class="profile-settings__title">Настройки профиля</h2>
+                    <div class="profile-settings__container">
+                        <div class="profile-settings__buttons">
+                            <button class="profile-button profile-button--change-password" id="change-password">
+                                <img src="img/password.svg" alt="" class="profile-button__icon">
+                                <span class="profile-button__text">Сменить пароль</span>
+                            </button>
+                            
+                            <div class="theme-buttons">
+                                <h3 class="theme-buttons__title">Выбор темы сайта</h3>
+                                <p class="theme-buttons__description">Переключитесь между тёмной и светлой темой</p>
+                                <div class="theme-buttons__grid">
+                                    <a href="index.html" class="theme-button theme-button--dark">
+                                        <div class="theme-button__icon-container">
+                                            <img src="img/moon.svg" alt="Тёмная тема" class="theme-button__icon">
+                                        </div>
+                                        <div class="theme-button__content">
+                                            <span class="theme-button__title">Тёмная тема</span>
+                                        </div>
+                                    </a>
+                                    <a href="index_light.html" class="theme-button theme-button--light">
+                                        <div class="theme-button__icon-container">
+                                            <img src="img/sun.svg" alt="Светлая тема" class="theme-button__icon">
+                                        </div>
+                                        <div class="theme-button__content">
+                                            <span class="theme-button__title">Светлая тема</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <div class="container">
+                <div class="footer__container">
+                    <div class="footer__section footer__logo-section">
+                        <div class="footer__logo">
+                            <img src="img/logo.svg" alt="BestGames">
+                        </div>
+                        <div class="footer__contacts">
+                            <p>📞 8-800-999-55-99</p>
+                            <p>✉️ best@games.ru</p>
+                        </div>
+                    </div>
+                    <div class="footer__section">
+                        <h3 class="footer__title">Клиентам</h3>
+                        <ul class="footer__list">
+                            <li><a href="#" class="footer__link">О нас</a></li>
+                            <li><a href="#" class="footer__link">Контакты</a></li>
+                            <li><a href="#" class="footer__link">Поддержка</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__section">
+                        <h3 class="footer__title">Партнерам</h3>
+                        <ul class="footer__list">
+                            <li><a href="#" class="footer__link">Стать партнером</a></li>
+                            <li><a href="#" class="footer__link">Реклама</a></li>
+                            <li><a href="#" class="footer__link">Интеграция API</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__section">
+                        <h3 class="footer__title">Навигация</h3>
+                        <ul class="footer__list">
+                            <li><a href="index.html" class="footer__link">Главная</a></li>
+                            <li><a href="register.html" class="footer__link">Регистрация</a></li>
+                            <li><a href="login.html" class="footer__link">Авторизация</a></li>
+                            <li><a href="profile.html" class="footer__link">Личный кабинет</a></li>
+                            <li><a href="index.html#search" class="footer__link">Поиск</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    © 2025 BestGames. Все права защищены.
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
