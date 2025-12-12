@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Административная панель - BestGames</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="img/logo.ico">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="header">
+            <div class="container">
+                <div class="header__inner">
+                    <a href="index.html" class="header__logo">
+                        <img src="img/logo.svg" alt="BestGames - маркетплейс игр">
+                    </a>
+                    <nav class="nav">
+                        <ul class="nav__list">
+                            <li class="nav__item">
+                                <a href="index.html#search" class="nav__link">Поиск</a>
+                            </li>
+                            <li class="nav__item">
+                                <a href="profile.html" class="nav__link">Личный кабинет</a>
+                            </li>
+                            <li class="nav__item">
+                                <a href="catalog.html" class="nav__link">Каталог игр</a>
+                            </li>
+                            <li class="nav__item">
+                                <a href="login.html" class="nav__link nav__link--login">Войти</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <button class="burger-menu" aria-label="Открыть меню">
+                        <span class="burger-menu__line"></span>
+                        <span class="burger-menu__line"></span>
+                        <span class="burger-menu__line"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="main">
+            <div class="container">
+                <div class="admin-panel">
+                    <h1 class="admin-panel__title">Административная панель</h1>
+                    <p class="admin-panel__subtitle">Добавление новой игры в каталог</p>
+                    <form class="admin-form">
+                        <div class="admin-form__grid">
+                            <div class="admin-form__column">
+                                <div class="admin-form__group">
+                                    <label for="game-name" class="admin-form__label">
+                                        Название игры 
+                                    </label>
+                                    <input type="text" id="game-name" class="admin-form__input" 
+                                           placeholder="Введите название игры" required>
+                                </div>
+                                <div class="admin-form__group">
+                                    <label for="game-genre" class="admin-form__label">
+                                        Жанр 
+                                    </label>
+                                    <select id="game-genre" class="admin-form__select" required>
+                                        <option value="" disabled selected>Выберите жанр</option>
+                                        <option value="action">Экшен</option>
+                                        <option value="rpg">RPG</option>
+                                        <option value="strategy">Стратегия</option>
+                                        <option value="simulator">Симулятор</option>
+                                        <option value="shooter">Шутер</option>
+                                        <option value="adventure">Приключения</option>
+                                        <option value="sports">Спорт</option>
+                                        <option value="horror">Хоррор</option>
+                                        <option value="platformer">Платформер</option>
+                                        <option value="platformer">Ролевик</option>
+                                        <option value="platformer">Пошаговая</option>
+                                    </select>
+                                </div>
+                                <div class="admin-form__group">
+                                    <label for="developer" class="admin-form__label">
+                                        Компания-разработчик 
+                                    </label>
+                                    <input type="text" id="developer" class="admin-form__input" 
+                                           placeholder="Введите название компании" required>
+                                </div>
+                                <div class="admin-form__group">
+                                    <label for="price" class="admin-form__label">
+                                        Стоимость (₽) 
+                                    </label>
+                                    <input type="number" id="price" class="admin-form__input" 
+                                           placeholder="Введите стоимость" min="0" max="100000" required>
+                                </div>
+                            </div>
+                            <div class="admin-form__column">
+                                <div class="admin-form__group">
+                                    <label for="game-image" class="admin-form__label">
+                                        Изображение игры 
+                                    </label>
+                                    <div class="admin-form__file-container">
+                                        <input type="file" id="game-image" class="admin-form__file" 
+                                               accept="image/*" required>
+                                        <label for="game-image" class="admin-form__file-label">
+                                            <span class="admin-form__file-icon">📁</span>
+                                            <span class="admin-form__file-text">Выберите файл</span>
+                                        </label>
+                                    </div>
+                                    <div class="admin-form__image-preview">
+                                        <span class="admin-form__preview-text">Здесь будет предпросмотр изображения</span>
+                                    </div>
+                                </div>
+                                <div class="admin-form__group">
+                                    <label for="description" class="admin-form__label">
+                                        Описание игры 
+                                    </label>
+                                    <textarea id="description" class="admin-form__textarea" 
+                                              placeholder="Введите описание игры" rows="4" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="admin-form__actions">
+                            <button type="submit" class="admin-form__button">
+                                <span class="admin-form__button-icon">➕</span>
+                                Добавить игру
+                            </button>
+                        </div>
+                        <p class="admin-form__note">
+                            * — обязательные для заполнения поля
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="container">
+                <div class="footer__container">
+                    <div class="footer__section footer__logo-section">
+                        <div class="footer__logo">
+                            <img src="img/logo.svg" alt="BestGames">
+                        </div>
+                        <div class="footer__contacts">
+                            <p>📞 8-800-999-55-99</p>
+                            <p>✉️ best@games.ru</p>
+                        </div>
+                    </div>
+                    <div class="footer__section">
+                        <h3 class="footer__title">Клиентам</h3>
+                        <ul class="footer__list">
+                            <li><a href="#" class="footer__link">О нас</a></li>
+                            <li><a href="#" class="footer__link">Контакты</a></li>
+                            <li><a href="#" class="footer__link">Поддержка</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__section">
+                        <h3 class="footer__title">Партнерам</h3>
+                        <ul class="footer__list">
+                            <li><a href="#" class="footer__link">Стать партнером</a></li>
+                            <li><a href="#" class="footer__link">Реклама</a></li>
+                            <li><a href="#" class="footer__link">Интеграция API</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__section">
+                        <h3 class="footer__title">Навигация</h3>
+                        <ul class="footer__list">
+                            <li><a href="index.html" class="footer__link">Главная</a></li>
+                            <li><a href="register.html" class="footer__link">Регистрация</a></li>
+                            <li><a href="login.html" class="footer__link">Авторизация</a></li>
+                            <li><a href="profile.html" class="footer__link">Личный кабинет</a></li>
+                            <li><a href="index.html#search" class="footer__link">Поиск</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    © 2025 BestGames. Все права защищены.
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
