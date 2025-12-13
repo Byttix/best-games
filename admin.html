@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Административная панель - BestGames</title>
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/min-style.css">
     <link rel="icon" href="img/logo.ico">
 </head>
 <body>
@@ -55,23 +55,47 @@
                                            placeholder="Введите название игры" required>
                                 </div>
                                 <div class="admin-form__group">
-                                    <label for="game-genre" class="admin-form__label">
-                                        Жанр 
+                                    <label class="admin-form__label">
+                                        Жанры 
                                     </label>
-                                    <select id="game-genre" class="admin-form__select" required>
-                                        <option value="" disabled selected>Выберите жанр</option>
-                                        <option value="action">Экшен</option>
-                                        <option value="rpg">RPG</option>
-                                        <option value="strategy">Стратегия</option>
-                                        <option value="simulator">Симулятор</option>
-                                        <option value="shooter">Шутер</option>
-                                        <option value="adventure">Приключения</option>
-                                        <option value="sports">Спорт</option>
-                                        <option value="horror">Хоррор</option>
-                                        <option value="platformer">Платформер</option>
-                                        <option value="platformer">Ролевик</option>
-                                        <option value="platformer">Пошаговая</option>
-                                    </select>
+                                    <div class="admin-form__genres">
+                                        <div class="admin-form__genre-item">
+                                            <input type="checkbox" id="genre-action" name="genres" value="action" class="admin-form__genre-checkbox">
+                                            <label for="genre-action" class="admin-form__genre-label">Экшен</label>
+                                        </div>
+                                        <div class="admin-form__genre-item">
+                                            <input type="checkbox" id="genre-rpg" name="genres" value="rpg" class="admin-form__genre-checkbox">
+                                            <label for="genre-rpg" class="admin-form__genre-label">RPG</label>
+                                        </div>
+                                        <div class="admin-form__genre-item">
+                                            <input type="checkbox" id="genre-strategy" name="genres" value="strategy" class="admin-form__genre-checkbox">
+                                            <label for="genre-strategy" class="admin-form__genre-label">Стратегия</label>
+                                        </div>
+                                        <div class="admin-form__genre-item">
+                                            <input type="checkbox" id="genre-simulator" name="genres" value="simulator" class="admin-form__genre-checkbox">
+                                            <label for="genre-simulator" class="admin-form__genre-label">Симулятор</label>
+                                        </div>
+                                        <div class="admin-form__genre-item">
+                                            <input type="checkbox" id="genre-shooter" name="genres" value="shooter" class="admin-form__genre-checkbox">
+                                            <label for="genre-shooter" class="admin-form__genre-label">Шутер</label>
+                                        </div>
+                                        <div class="admin-form__genre-item">
+                                            <input type="checkbox" id="genre-adventure" name="genres" value="adventure" class="admin-form__genre-checkbox">
+                                            <label for="genre-adventure" class="admin-form__genre-label">Приключения</label>
+                                        </div>
+                                        <div class="admin-form__genre-item">
+                                            <input type="checkbox" id="genre-sports" name="genres" value="sports" class="admin-form__genre-checkbox">
+                                            <label for="genre-sports" class="admin-form__genre-label">Спорт</label>
+                                        </div>
+                                        <div class="admin-form__genre-item">
+                                            <input type="checkbox" id="genre-horror" name="genres" value="horror" class="admin-form__genre-checkbox">
+                                            <label for="genre-horror" class="admin-form__genre-label">Хоррор</label>
+                                        </div>
+                                        <div class="admin-form__genre-item">
+                                            <input type="checkbox" id="genre-platformer" name="genres" value="platformer" class="admin-form__genre-checkbox">
+                                            <label for="genre-platformer" class="admin-form__genre-label">Платформер</label>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="admin-form__group">
                                     <label for="developer" class="admin-form__label">

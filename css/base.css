@@ -74,3 +74,7 @@ button {
     clip: rect(0 0 0 0);
     overflow: hidden;
 }
+
+.text-hidden {
+    font-size: 0px;
+}

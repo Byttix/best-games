@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Личный кабинет - BestGames</title>
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/min-style.css">
     <link rel="icon" href="img/logo.ico">
 </head>
 <body>
@@ -43,82 +43,84 @@
         <main class="main">
             <div class="container">
                 <h1 class="section-title">Личный кабинет</h1>
-                <section class="profile-info">
-                    <h2 class="profile-info__title">Личные данные</h2>
-                    <div class="profile-info__grid">
-                        <div class="profile-info__column">
-                            <div class="profile-info__item">
-                                <strong class="profile-info__label">Email:</strong>
-                                <span class="profile-info__value">ivan.ivanov@gmail.com</span>
+                <div class="profile-layout">
+                    <section class="profile-info">
+                        <h2 class="profile-info__title">Личные данные</h2>
+                        <div class="profile-info__grid">
+                            <div class="profile-info__column">
+                                <div class="profile-info__item">
+                                    <strong class="profile-info__label">Email:</strong>
+                                    <span class="profile-info__value">ivan.ivanov@gmail.com</span>
+                                </div>
+                                <div class="profile-info__item">
+                                    <strong class="profile-info__label">Фамилия:</strong>
+                                    <span class="profile-info__value">Иванов</span>
+                                </div>
+                                <div class="profile-info__item">
+                                    <strong class="profile-info__label">Имя:</strong>
+                                    <span class="profile-info__value">Иван</span>
+                                </div>
                             </div>
-                            <div class="profile-info__item">
-                                <strong class="profile-info__label">Фамилия:</strong>
-                                <span class="profile-info__value">Иванов</span>
-                            </div>
-                            <div class="profile-info__item">
-                                <strong class="profile-info__label">Имя:</strong>
-                                <span class="profile-info__value">Иван</span>
+                            <div class="profile-info__column">
+                                <div class="profile-info__item">
+                                    <strong class="profile-info__label">Дата рождения:</strong>
+                                    <span class="profile-info__value">15.03.1995</span>
+                                </div>
+                                <div class="profile-info__item">
+                                    <strong class="profile-info__label">Номер телефона:</strong>
+                                    <span class="profile-info__value">+7 (999) 123-45-67</span>
+                                </div>
+                                <div class="profile-info__item">
+                                    <strong class="profile-info__label">Дата регистрации:</strong>
+                                    <span class="profile-info__value">10.11.2024</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="profile-info__column">
-                            <div class="profile-info__item">
-                                <strong class="profile-info__label">Дата рождения:</strong>
-                                <span class="profile-info__value">15.03.1995</span>
-                            </div>
-                            <div class="profile-info__item">
-                                <strong class="profile-info__label">Номер телефона:</strong>
-                                <span class="profile-info__value">+7 (999) 123-45-67</span>
-                            </div>
-                            <div class="profile-info__item">
-                                <strong class="profile-info__label">Дата регистрации:</strong>
-                                <span class="profile-info__value">10.11.2024</span>
+                    </section>
+                    <section class="purchase-history">
+                        <h2 class="purchase-history__title">История покупок</h2>
+                        <div class="purchase-history__container">
+                            <div class="purchase-history__table-wrapper">
+                                <table class="purchase-table">
+                                    <thead class="purchase-table__head">
+                                        <tr>
+                                            <th class="purchase-table__header">Дата покупки</th>
+                                            <th class="purchase-table__header">Название</th>
+                                            <th class="purchase-table__header">Стоимость</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="purchase-table__body">
+                                        <tr class="purchase-table__row">
+                                            <td class="purchase-table__cell" data-label="Дата покупки">15.12.2025</td>
+                                            <td class="purchase-table__cell" data-label="Название">Escape From Tarkov</td>
+                                            <td class="purchase-table__cell" data-label="Стоимость">1800 ₽</td>
+                                        </tr>
+                                        <tr class="purchase-table__row">
+                                            <td class="purchase-table__cell" data-label="Дата покупки">10.12.2025</td>
+                                            <td class="purchase-table__cell" data-label="Название">Atomic Heart</td>
+                                            <td class="purchase-table__cell" data-label="Стоимость">2499 ₽</td>
+                                        </tr>
+                                        <tr class="purchase-table__row">
+                                            <td class="purchase-table__cell" data-label="Дата покупки">05.12.2025</td>
+                                            <td class="purchase-table__cell" data-label="Название">Cyberpunk 2077</td>
+                                            <td class="purchase-table__cell" data-label="Стоимость">2999 ₽</td>
+                                        </tr>
+                                        <tr class="purchase-table__row">
+                                            <td class="purchase-table__cell" data-label="Дата покупки">28.11.2025</td>
+                                            <td class="purchase-table__cell" data-label="Название">Hollow Knight: Silksong</td>
+                                            <td class="purchase-table__cell" data-label="Стоимость">1200 ₽</td>
+                                        </tr>
+                                        <tr class="purchase-table__row">
+                                            <td class="purchase-table__cell" data-label="Дата покупки">20.11.2025</td>
+                                            <td class="purchase-table__cell" data-label="Название">ARC Raiders</td>
+                                            <td class="purchase-table__cell" data-label="Стоимость">3499 ₽</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
-                    </div>
-                </section>
-                <section class="purchase-history">
-                    <h2 class="purchase-history__title">История покупок</h2>
-                    <div class="purchase-history__container">
-                        <div class="purchase-history__table-wrapper">
-                            <table class="purchase-table">
-                                <thead class="purchase-table__head">
-                                    <tr>
-                                        <th class="purchase-table__header">Дата покупки</th>
-                                        <th class="purchase-table__header">Название</th>
-                                        <th class="purchase-table__header">Стоимость</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="purchase-table__body">
-                                    <tr class="purchase-table__row">
-                                        <td class="purchase-table__cell" data-label="Дата покупки">15.12.2025</td>
-                                        <td class="purchase-table__cell" data-label="Название">Escape From Tarkov</td>
-                                        <td class="purchase-table__cell" data-label="Стоимость">1800 ₽</td>
-                                    </tr>
-                                    <tr class="purchase-table__row">
-                                        <td class="purchase-table__cell" data-label="Дата покупки">10.12.2025</td>
-                                        <td class="purchase-table__cell" data-label="Название">Atomic Heart</td>
-                                        <td class="purchase-table__cell" data-label="Стоимость">2499 ₽</td>
-                                    </tr>
-                                    <tr class="purchase-table__row">
-                                        <td class="purchase-table__cell" data-label="Дата покупки">05.12.2025</td>
-                                        <td class="purchase-table__cell" data-label="Название">Cyberpunk 2077</td>
-                                        <td class="purchase-table__cell" data-label="Стоимость">2999 ₽</td>
-                                    </tr>
-                                    <tr class="purchase-table__row">
-                                        <td class="purchase-table__cell" data-label="Дата покупки">28.11.2025</td>
-                                        <td class="purchase-table__cell" data-label="Название">Hollow Knight: Silksong</td>
-                                        <td class="purchase-table__cell" data-label="Стоимость">1200 ₽</td>
-                                    </tr>
-                                    <tr class="purchase-table__row">
-                                        <td class="purchase-table__cell" data-label="Дата покупки">20.11.2025</td>
-                                        <td class="purchase-table__cell" data-label="Название">ARC Raiders</td>
-                                        <td class="purchase-table__cell" data-label="Стоимость">3499 ₽</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
+                    </section>
+                </div>
                 <section class="profile-settings">
                     <h2 class="profile-settings__title">Настройки профиля</h2>
                     <div class="profile-settings__container">

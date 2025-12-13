@@ -19,12 +19,47 @@ document.addEventListener('DOMContentLoaded', function() {
     
     const navLinks = document.querySelectorAll('.nav__link');
     navLinks.forEach(link => {
-      link.addEventListener('click', function() {
-        burgerMenu.setAttribute('aria-expanded', 'false');
-        nav.style.display = 'none';
-        document.body.style.overflow = '';
-      });
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      
+      // Если это внутренняя якорная ссылка (#)
+      if (href && href.startsWith('#') && href !== '#') {
+        e.preventDefault();
+        
+        // Закрываем меню на мобильных
+        if (window.innerWidth < 768) {
+          burgerMenu.setAttribute('aria-expanded', 'false');
+          nav.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+        
+        const targetId = href.substring(1);
+        const targetElement = document.getElementById(targetId);
+        
+        if (targetElement) {
+          setTimeout(() => {
+            targetElement.scrollIntoView({ 
+              behavior: 'smooth',
+              block: 'start'
+            });
+            // Убираем фокус с кликнутой ссылки
+            this.blur();
+          }, window.innerWidth < 768 ? 100 : 0);
+        }
+      } 
+      // Если это обычная ссылка (не якорь), то меню закроется и произойдет переход
+      else if (href && href.startsWith('#') === false) {
+        // Закрываем меню на мобильных
+        if (window.innerWidth < 768) {
+          burgerMenu.setAttribute('aria-expanded', 'false');
+          nav.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+        // Убираем фокус с кликнутой ссылки
+        this.blur();
+      }
     });
+  });
     
     window.addEventListener('resize', function() {
       if (window.innerWidth >= 768) {
@@ -32,7 +67,12 @@ document.addEventListener('DOMContentLoaded', function() {
         nav.style.display = '';
         document.body.style.overflow = '';
       } else {
-        nav.style.display = 'none';
+        // На мобильных: если меню открыто, показываем
+        if (burgerMenu.getAttribute('aria-expanded') === 'true') {
+          nav.style.display = 'block';
+        } else {
+          nav.style.display = 'none';
+        }
       }
     });
   }
@@ -82,21 +122,17 @@ document.addEventListener('DOMContentLoaded', function() {
     // Сдвигаем трек слайдера
     sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
     
-    // Обновляем индикаторы
     updateIndicators();
     
-    // Сбрасываем таймер
     resetInterval();
   }
   
-  // Обновление индикаторов
   function updateIndicators() {
     indicators.forEach((indicator, i) => {
       indicator.classList.toggle('active', i === currentSlide);
     });
   }
   
-  // Сброс интервала
   function resetInterval() {
     clearInterval(slideInterval);
     slideInterval = setInterval(() => {
@@ -152,6 +188,5 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
   
-  // Запуск слайдера
   initSlider();
 });
